@@ -1,0 +1,343 @@
+.object-table {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  container-type: inline-size;
+  background: var(--surface);
+}
+.ot-body {
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+  min-width: 0;
+  flex: 1;
+}
+.ot-top,
+.ot-pager,
+.ot-pager form,
+.ot-bottom,
+.ot-tip,
+.ot-compact-sort,
+.ot-top h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ot-top,
+.ot-bottom {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 16px 21px;
+}
+.ot-top {
+  border-bottom: 1px solid var(--line);
+}
+.ot-top h2 {
+  margin: 0;
+  font-size: 21px;
+}
+.ot-top h2 span {
+  font-size: inherit;
+  color: var(--muted);
+  font-weight: 400;
+}
+.ot-panel {
+  font-size: 14px;
+}
+.ot-scroll {
+  flex: 1;
+  overflow: auto;
+  min-width: 0;
+  scroll-padding-top: 50px;
+}
+.ot-body table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: separate;
+  table-layout: fixed;
+  text-align: left;
+  background: var(--surface);
+  font-size: 14px;
+}
+.ot-body thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.ot-body table :is(td, th) {
+  text-align: left;
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: none;
+  border-bottom: 1px solid var(--line);
+}
+.ot-body table th {
+  background: var(--soft);
+  padding: 0;
+}
+.ot-body thead:has(.ot-place-heading) .ot-object-heading {
+  width: 27%;
+}
+.ot-body .ot-place-heading {
+  width: 31%;
+}
+.ot-body .ot-date-heading {
+  width: 132px;
+}
+.ot-body th button,
+.ot-go {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  justify-content: flex-start;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  width: 100%;
+  min-height: 44px;
+  gap: 7px;
+  line-height: 1.45;
+}
+.ot-body th button {
+  color: var(--muted);
+  padding: 10px 14px;
+}
+.ot-body th button svg {
+  width: 15px;
+  height: 15px;
+}
+.ot-body th[aria-sort] button {
+  color: var(--blue);
+}
+.ot-body th button:hover {
+  background: var(--highlight);
+  color: var(--blue);
+}
+.ot-body :is(th button, .ot-go):focus-visible {
+  outline-offset: -3px;
+}
+.ot-body table td {
+  padding: 10px 14px;
+  vertical-align: middle;
+}
+.ot-body table td:first-child {
+  padding-left: 6px;
+  padding-right: 6px;
+}
+.ot-body tbody tr {
+  cursor: pointer;
+}
+.ot-body tbody tr:hover,
+.ot-body tbody tr:focus-within {
+  background: var(--soft);
+}
+.ot-go {
+  color: var(--blue);
+  font-weight: 520;
+  padding: 7px 8px;
+  align-items: flex-start;
+}
+
+.ot-go:hover span {
+  color: var(--hover);
+}
+
+.ot-layer,
+.ot-date small,
+.ot-bottom {
+  color: var(--muted);
+}
+.ot-date,
+.ot-pager,
+.ot-bottom {
+  font-family: var(--font-data);
+  font-variant-numeric: tabular-nums;
+}
+.ot-date small {
+  font-size: 13px;
+  display: block;
+  margin-top: 3px;
+}
+.ot-bottom {
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  min-height: 54px;
+  padding: 10px 16px;
+}
+.ot-tip {
+  font-size: 13px;
+}
+.ot-size {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: inherit;
+}
+.ot-size select {
+  width: 72px;
+  margin: 0;
+  font-size: 14px;
+  padding: 4px 8px;
+  min-height: 40px;
+}
+.ot-pager button {
+  min-height: 40px;
+  width: 40px;
+  padding: 0;
+}
+.ot-pager input {
+  width: 64px;
+  text-align: center;
+  padding: 5px 6px;
+  appearance: textfield;
+  margin: 0;
+}
+.ot-pager input::-webkit-inner-spin-button,
+.ot-pager input::-webkit-outer-spin-button {
+  appearance: none;
+}
+.ot-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 24px;
+  flex: 1;
+  gap: 12px;
+  text-align: center;
+  overflow: auto;
+}
+.ot-empty h3,
+.ot-empty p {
+  margin: 0;
+}
+
+.ot-compact-sort {
+  display: none;
+}
+
+@container (max-width:725px) {
+  .ot-top,
+  .ot-bottom {
+    padding: 12px;
+  }
+  .ot-top h2 {
+    font-size: 18px;
+  }
+  .ot-top .ot-panel {
+    min-height: 42px;
+    padding: 8px 10px;
+  }
+  .ot-compact-sort {
+    display: flex;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    gap: 8px;
+    background: var(--soft);
+  }
+  .ot-compact-sort select,
+  .ot-compact-sort button {
+    min-height: 42px;
+    padding: 6px 8px;
+    font-size: 14px;
+  }
+  .ot-compact-sort select {
+    flex: 1;
+  }
+  .ot-compact-sort button {
+    max-width: 60%;
+  }
+  .ot-body thead {
+    display: none;
+  }
+  .ot-body table,
+  .ot-body tbody {
+    display: block;
+  }
+  .ot-body tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 3px 8px;
+    padding: 10px 12px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ot-body tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .ot-body table td,
+  .ot-body table td:first-child {
+    padding: 0;
+    border: none;
+  }
+  .ot-body td:first-child {
+    align-self: center;
+  }
+  .ot-body .ot-date {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: right;
+  }
+  .ot-go {
+    padding: 4px 0;
+  }
+  .ot-body .ot-place,
+  .ot-body .ot-layer {
+    grid-column: 1/-1;
+    padding-left: 0;
+  }
+  .ot-layer {
+    font-size: 13px;
+  }
+  .ot-tip {
+    display: none;
+  }
+  .ot-scroll {
+    scroll-padding-top: 5px;
+  }
+  .ot-pager,
+  .ot-pager form {
+    gap: 6px;
+  }
+  .ot-bottom {
+    font-size: 13px;
+  }
+}
+@container (max-width:365px) {
+  .ot-top {
+    gap: 6px;
+  }
+  .ot-panel {
+    width: 100%;
+  }
+  .ot-bottom {
+    justify-content: center;
+    gap: 6px;
+    padding: 8px;
+  }
+  .ot-bottom:has(.ot-pager) span[role='status'] { margin-right: auto; }
+  .ot-pager { margin-inline: auto; }
+}
+@media (max-height: 520px) {
+  .ot-body .ot-size { display: none; }
+  .ot-top,
+  .ot-bottom,
+  .ot-compact-sort {
+    padding-block: 5px;
+  }
+  .ot-body .ot-panel {
+    width: auto;
+  }
+  .ot-body .ot-bottom span[role='status'] {
+    display: none;
+  }
+  .ot-body .ot-bottom:not(:has(.ot-pager)) {
+    display: none;
+  }
+}
