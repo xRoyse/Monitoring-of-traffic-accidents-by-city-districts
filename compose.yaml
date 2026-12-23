@@ -1,0 +1,63 @@
+name: cit-vo
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: "${CIT_SUBNET:-10.237.84.0/28}"
+services:
+  db:
+    image: docker.io/postgis/postgis:17-3.7
+    environment:
+      POSTGRES_DB: cit
+      POSTGRES_USER: cit
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cit -d cit"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://cit:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/cit
+      ALLOWED_ORIGINS: '["${STAFF_ORIGIN:-http://admin.localhost:8080}"]' 
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      YANDEX_TILES_API_KEY: ${YANDEX_TILES_API_KEY:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - "./Исходники/Исходные данные по ДТП:/app/sources:ro,z"
+    command: ["sh", "-c", "alembic upgrade head && python -m app.cli seed --directory /app/sources && uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-proxy-headers"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    restart: unless-stopped
+  web:
+    build:
+      context: .
+      dockerfile: deploy/frontend.Dockerfile
+      args:
+        STAFF_HOST: ${STAFF_HOST:-admin.localhost}
+        MAP_DEMO: ${MAP_DEMO:-false}
+    environment:
+      STAFF_HOST: ${STAFF_HOST:-admin.localhost}
+    volumes:
+      - tilecache:/var/cache/nginx/tiles
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  tilecache:
+  pgdata:
